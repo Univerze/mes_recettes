@@ -847,4 +847,976 @@
       <span>Mes recettes</span>
     </button>
     <button type="button" class="nav-btn" id="nav-settings" data-tab="settings">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.4
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
+      <span>Paramètres</span>
+    </button>
+  </nav>
+
+  <section class="screen-overlay detail-overlay" id="detail-screen" aria-hidden="true">
+    <div class="overlay-header">
+      <button type="button" class="back-btn" id="detail-back">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        <span>Retour</span>
+      </button>
+      <button type="button" class="chip" id="detail-star-btn">
+        <span id="detail-star-icon">☆</span>
+        <span id="detail-star-label">À faire</span>
+      </button>
+    </div>
+    <div class="overlay-body" id="detail-body"></div>
+    <div class="detail-footer">
+      <button type="button" class="btn-danger" id="detail-delete">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+        <span>Supprimer</span>
+      </button>
+      <button type="button" class="btn-primary" id="detail-edit">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/></svg>
+        <span>Modifier la recette</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="screen-overlay" id="form-screen" aria-hidden="true">
+    <div class="overlay-header">
+      <button type="button" class="back-btn" id="form-cancel">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+        <span>Annuler</span>
+      </button>
+      <h2 class="overlay-title" id="form-title">Nouvelle recette</h2>
+      <button type="button" class="btn-primary" id="form-save" style="padding: 8px 14px; font-size: 14px;">Enregistrer</button>
+    </div>
+
+    <form class="overlay-body" id="recipe-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="input-title">Titre du plat *</label>
+        <input type="text" id="input-title" class="input-field" placeholder="Ex. Lasagnes maison, Tajine d'agneau..." required />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Photo / image (optionnel)</label>
+        <div class="io-actions">
+          <label class="btn-secondary" style="flex: 1; cursor: pointer;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+            <span>Choisir une photo</span>
+            <input type="file" id="input-photo-file" accept="image/*" style="display: none;" />
+          </label>
+        </div>
+        <input type="url" id="input-photo-url" class="input-field" style="margin-top: 8px;" placeholder="Ou coller le lien d'une image (https://...)" />
+        <div class="photo-preview-wrap" id="photo-preview-wrap">
+          <img id="photo-preview" class="photo-preview" alt="Aperçu" />
+          <button type="button" class="remove-photo-btn" id="remove-photo-btn">Retirer la photo</button>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="input-link">Lien externe (site, YouTube, TikTok...)</label>
+        <input type="url" id="input-link" class="input-field" placeholder="https://www.youtube.com/watch?v=... ou lien de site" />
+        <div class="form-hint">Optionnel. Ouvrira le lien en un clic depuis la fiche.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Catégories / tags</label>
+        <div class="selectable-tags" id="form-tags"></div>
+        <div class="form-hint">Tu peux créer ou modifier tes catégories dans l'onglet Paramètres.</div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="input-desc">Description, notes & idées</label>
+        <textarea id="input-desc" class="input-field" placeholder="Écris librement ce que tu veux : idées d'accompagnement, lien mental, astuces, ingrédients en vrac..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="chip" style="padding: 10px 14px; cursor: pointer;">
+          <input type="checkbox" id="input-featured" style="width: 18px; height: 18px; accent-color: var(--accent);" />
+          <span>⭐ Mettre en avant (« À faire prochainement »)</span>
+        </label>
+      </div>
+    </form>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function setupAppIconAndManifest() {
+      const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+        <rect width="512" height="512" rx="116" fill="#c2593f"/>
+        <circle cx="256" cy="256" r="168" fill="#faf7f2"/>
+        <path d="M176 154v92c0 24 16 40 36 44v72h20v-72c20-4 36-20 36-44v-92h-16v76h-14v-76h-16v76h-14v-76h-12z" fill="#1f1b18"/>
+        <path d="M318 154c-18 0-32 18-32 46v74h22v88h22V154h-12z" fill="#c2593f"/>
+      </svg>`;
+      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgIcon);
+
+      const favicon = document.getElementById('dynamic-favicon');
+      const appleIcon = document.getElementById('dynamic-apple-icon');
+      const manifestLink = document.getElementById('dynamic-manifest');
+
+      if (favicon) favicon.href = iconUrl;
+      if (appleIcon) appleIcon.href = iconUrl;
+
+      if (manifestLink) {
+        const manifest = {
+          name: 'Mes Recettes',
+          short_name: 'Mes Recettes',
+          start_url: '.',
+          display: 'standalone',
+          background_color: '#faf7f2',
+          theme_color: '#c2593f',
+          icons: [
+            {
+              src: iconUrl,
+              sizes: '512x512',
+              type: 'image/svg+xml',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        manifestLink.href = URL.createObjectURL(blob);
+      }
+    })();
+
+    const STORAGE_KEYS = {
+      RECIPES: 'mes_recettes_v1_items',
+      CATEGORIES: 'mes_recettes_v1_categories'
+    };
+
+    const DEFAULT_CATEGORIES = [
+      'Recevoir',
+      'Week-end famille',
+      'Rapide',
+      'Végétarien',
+      'Dessert'
+    ];
+
+    const SAMPLE_RECIPES = [
+      {
+        id: 'rec-1',
+        title: 'Poulet rôti aux herbes, citron confit & pommes de terre',
+        photo: '',
+        link: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
+        description: 'Idéal pour le dimanche midi en famille.\n\nNotes :\n- Sortir le poulet du frigo 45 min avant cuisson.\n- Glisser du beurre aux herbes sous la peau.\n- Ajouter les grenailles autour à mi-cuisson pour qu\'elles dorent dans le jus.\n- Servir avec une salade verte bien relevée.',
+        categories: ['Week-end famille', 'Recevoir'],
+        featured: true,
+        createdAt: Date.now() - 86400000 * 2
+      },
+      {
+        id: 'rec-2',
+        title: 'Pâtes crémeuses aux champignons & ail rôti',
+        photo: '',
+        link: '',
+        description: 'Recette express de semaine quand on veut un plat réconfortant sans prise de tête. Penser à garder une louche d\'eau de cuisson.',
+        categories: ['Rapide', 'Végétarien'],
+        featured: true,
+        createdAt: Date.now() - 86400000
+      },
+      {
+        id: 'rec-3',
+        title: 'Tiramisu classique au café',
+        photo: '',
+        link: '',
+        description: 'À préparer la veille pour que la crème prenne bien. Bien imbiber les biscuits sans les détremper.',
+        categories: ['Recevoir', 'Dessert'],
+        featured: false,
+        createdAt: Date.now()
+      }
+    ];
+
+    let state = {
+      recipes: [],
+      categories: [],
+      activeTab: 'home',
+      selectedCategory: 'ALL',
+      searchQuery: '',
+      currentDetailId: null,
+      editingRecipeId: null,
+      formPhotoData: ''
+    };
+
+    const el = {
+      topbar: document.getElementById('topbar'),
+      screenTitle: document.getElementById('screen-title'),
+      screenSubtitle: document.getElementById('screen-subtitle'),
+      searchBox: document.getElementById('search-box'),
+      searchInput: document.getElementById('search-input'),
+      searchClear: document.getElementById('search-clear'),
+      chipsBar: document.getElementById('chips-bar'),
+      mainContent: document.getElementById('main-content'),
+      fabAdd: document.getElementById('fab-add'),
+      navHome: document.getElementById('nav-home'),
+      navRecipes: document.getElementById('nav-recipes'),
+      navSettings: document.getElementById('nav-settings'),
+      detailScreen: document.getElementById('detail-screen'),
+      detailBack: document.getElementById('detail-back'),
+      detailStarBtn: document.getElementById('detail-star-btn'),
+      detailStarIcon: document.getElementById('detail-star-icon'),
+      detailStarLabel: document.getElementById('detail-star-label'),
+      detailBody: document.getElementById('detail-body'),
+      detailDelete: document.getElementById('detail-delete'),
+      detailEdit: document.getElementById('detail-edit'),
+      formScreen: document.getElementById('form-screen'),
+      formTitle: document.getElementById('form-title'),
+      formCancel: document.getElementById('form-cancel'),
+      formSave: document.getElementById('form-save'),
+      recipeForm: document.getElementById('recipe-form'),
+      inputTitle: document.getElementById('input-title'),
+      inputPhotoFile: document.getElementById('input-photo-file'),
+      inputPhotoUrl: document.getElementById('input-photo-url'),
+      photoPreviewWrap: document.getElementById('photo-preview-wrap'),
+      photoPreview: document.getElementById('photo-preview'),
+      removePhotoBtn: document.getElementById('remove-photo-btn'),
+      inputLink: document.getElementById('input-link'),
+      formTags: document.getElementById('form-tags'),
+      inputDesc: document.getElementById('input-desc'),
+      inputFeatured: document.getElementById('input-featured'),
+      toast: document.getElementById('toast')
+    };
+
+    function loadData() {
+      try {
+        const rawCats = localStorage.getItem(STORAGE_KEYS.CATEGORIES);
+        state.categories = rawCats ? JSON.parse(rawCats) : [...DEFAULT_CATEGORIES];
+        if (!Array.isArray(state.categories) || state.categories.length === 0) {
+          state.categories = [...DEFAULT_CATEGORIES];
+        }
+      } catch {
+        state.categories = [...DEFAULT_CATEGORIES];
+      }
+
+      try {
+        const rawRecipes = localStorage.getItem(STORAGE_KEYS.RECIPES);
+        if (rawRecipes === null) {
+          state.recipes = [...SAMPLE_RECIPES];
+          saveRecipes();
+        } else {
+          const parsed = JSON.parse(rawRecipes);
+          state.recipes = Array.isArray(parsed) ? parsed : [];
+        }
+      } catch {
+        state.recipes = [];
+      }
+
+      if (!rawExists(STORAGE_KEYS.CATEGORIES)) {
+        saveCategories();
+      }
+    }
+
+    function rawExists(key) {
+      return localStorage.getItem(key) !== null;
+    }
+
+    function saveRecipes() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.RECIPES, JSON.stringify(state.recipes));
+        return true;
+      } catch (err) {
+        showToast('Stockage plein (photo trop lourde ?)');
+        return false;
+      }
+    }
+
+    function saveCategories() {
+      localStorage.setItem(STORAGE_KEYS.CATEGORIES, JSON.stringify(state.categories));
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      el.toast.textContent = message;
+      el.toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.toast.classList.remove('show');
+      }, 2400);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function normalizeUrl(url) {
+      const trimmed = (url || '').trim();
+      if (!trimmed) return '';
+      if (/^https?:\/\//i.test(trimmed)) return trimmed;
+      return 'https://' + trimmed;
+    }
+
+    function getDomainLabel(url) {
+      try {
+        const u = new URL(normalizeUrl(url));
+        return u.hostname.replace(/^www\./, '');
+      } catch {
+        return url;
+      }
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+
+      el.navHome.classList.toggle('active', tab === 'home');
+      el.navRecipes.classList.toggle('active', tab === 'recipes');
+      el.navSettings.classList.toggle('active', tab === 'settings');
+
+      el.fabAdd.style.display = tab === 'settings' ? 'none' : 'flex';
+
+      if (tab === 'home') {
+        el.screenTitle.textContent = 'Accueil';
+        const count = state.recipes.filter(r => r.featured).length;
+        el.screenSubtitle.textContent = count > 0
+          ? `${count} plat${count > 1 ? 's' : ''} mis en avant`
+          : 'Aucun plat mis en avant pour le moment';
+        el.searchBox.style.display = 'none';
+        el.chipsBar.style.display = 'none';
+        renderHome();
+      } else if (tab === 'recipes') {
+        el.screenTitle.textContent = 'Mes recettes';
+        const total = state.recipes.length;
+        el.screenSubtitle.textContent = `${total} recette${total > 1 ? 's' : ''} dans ta base`;
+        el.searchBox.style.display = 'block';
+        el.chipsBar.style.display = 'flex';
+        renderChips();
+        renderRecipesList();
+      } else {
+        el.screenTitle.textContent = 'Paramètres';
+        el.screenSubtitle.textContent = 'Catégories & sauvegarde JSON';
+        el.searchBox.style.display = 'none';
+        el.chipsBar.style.display = 'none';
+        renderSettings();
+      }
+
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function renderChips() {
+      const allChip = `<button type="button" class="chip ${state.selectedCategory === 'ALL' ? 'active' : ''}" data-cat="ALL">Toutes</button>`;
+      const catChips = state.categories.map(cat => {
+        const active = state.selectedCategory === cat ? 'active' : '';
+        return `<button type="button" class="chip ${active}" data-cat="${escapeHtml(cat)}">
+          <span class="chip-dot"></span>
+          <span>${escapeHtml(cat)}</span>
+        </button>`;
+      }).join('');
+
+      el.chipsBar.innerHTML = allChip + catChips;
+
+      el.chipsBar.querySelectorAll('.chip').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedCategory = btn.dataset.cat;
+          renderChips();
+          renderRecipesList();
+        });
+      });
+    }
+
+    function renderRecipeCard(recipe) {
+      const hasPhoto = Boolean(recipe.photo && recipe.photo.trim());
+      const hasLink = Boolean(recipe.link && recipe.link.trim());
+      const tagsHtml = (recipe.categories || [])
+        .filter(c => state.categories.includes(c))
+        .map(c => `<span class="tag-pill">${escapeHtml(c)}</span>`)
+        .join('');
+
+      return `
+        <article class="recipe-card ${recipe.featured ? 'featured' : ''}" data-id="${escapeHtml(recipe.id)}">
+          <div class="card-media" data-open-detail="${escapeHtml(recipe.id)}">
+            ${hasPhoto
+              ? `<img src="${escapeHtml(recipe.photo)}" alt="${escapeHtml(recipe.title)}" loading="lazy" />`
+              : `<div class="card-placeholder" aria-hidden="true">
+                   <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>
+                 </div>`
+            }
+            ${hasLink ? `<span class="link-badge">🔗 Lien</span>` : ''}
+            <button
+              type="button"
+              class="star-btn ${recipe.featured ? 'active' : ''}"
+              data-toggle-star="${escapeHtml(recipe.id)}"
+              aria-label="${recipe.featured ? 'Retirer de la mise en avant' : 'Mettre en avant'}"
+              title="${recipe.featured ? 'Mis en avant' : 'Mettre en avant'}"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="${recipe.featured ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            </button>
+          </div>
+          <div class="card-body" data-open-detail="${escapeHtml(recipe.id)}">
+            <h2 class="card-title">${escapeHtml(recipe.title)}</h2>
+            ${recipe.description ? `<p class="card-excerpt">${escapeHtml(recipe.description)}</p>` : ''}
+            ${tagsHtml ? `<div class="card-tags">${tagsHtml}</div>` : ''}
+          </div>
+        </article>
+      `;
+    }
+
+    function bindCardEvents(container) {
+      container.querySelectorAll('[data-open-detail]').forEach(node => {
+        node.addEventListener('click', () => {
+          openDetail(node.dataset.openDetail);
+        });
+      });
+
+      container.querySelectorAll('[data-toggle-star]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleFeatured(btn.dataset.toggleStar);
+        });
+      });
+    }
+
+    function renderHome() {
+      const featuredList = state.recipes.filter(r => r.featured);
+
+      if (featuredList.length === 0) {
+        el.mainContent.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">⭐</div>
+            <h2 class="empty-title">Aucune recette mise en avant</h2>
+            <p class="empty-text">Coche l'étoile sur une recette de ta base pour la retrouver ici quand tu reçois ou le week-end.</p>
+            <button type="button" class="btn-primary" id="go-all-recipes">Voir mes recettes</button>
+          </div>
+        `;
+        document.getElementById('go-all-recipes')?.addEventListener('click', () => switchTab('recipes'));
+        return;
+      }
+
+      el.mainContent.innerHTML = `<div class="recipes-grid">${featuredList.map(renderRecipeCard).join('')}</div>`;
+      bindCardEvents(el.mainContent);
+    }
+
+    function renderRecipesList() {
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const filtered = state.recipes.filter(r => {
+        const matchesCat = state.selectedCategory === 'ALL' || (r.categories || []).includes(state.selectedCategory);
+        if (!matchesCat) return false;
+        if (!q) return true;
+        const inTitle = (r.title || '').toLowerCase().includes(q);
+        const inDesc = (r.description || '').toLowerCase().includes(q);
+        const inTags = (r.categories || []).some(c => c.toLowerCase().includes(q));
+        return inTitle || inDesc || inTags;
+      });
+
+      if (filtered.length === 0) {
+        el.mainContent.innerHTML = `
+          <div class="empty-state">
+            <div class="empty-icon">🍽️</div>
+            <h2 class="empty-title">Aucune recette trouvée</h2>
+            <p class="empty-text">${q || state.selectedCategory !== 'ALL'
+              ? 'Essaie un autre mot-clé ou change de catégorie.'
+              : 'Commence par ajouter ton premier plat avec le bouton + Ajouter.'}</p>
+            ${(q || state.selectedCategory !== 'ALL')
+              ? `<button type="button" class="btn-secondary" id="reset-filters">Réinitialiser les filtres</button>`
+              : `<button type="button" class="btn-primary" id="empty-add-btn">+ Ajouter une recette</button>`
+            }
+          </div>
+        `;
+        document.getElementById('reset-filters')?.addEventListener('click', () => {
+          state.searchQuery = '';
+          state.selectedCategory = 'ALL';
+          el.searchInput.value = '';
+          el.searchClear.classList.remove('visible');
+          renderChips();
+          renderRecipesList();
+        });
+        document.getElementById('empty-add-btn')?.addEventListener('click', () => openForm());
+        return;
+      }
+
+      el.mainContent.innerHTML = `<div class="recipes-grid">${filtered.map(renderRecipeCard).join('')}</div>`;
+      bindCardEvents(el.mainContent);
+    }
+
+    function renderSettings() {
+      const catRows = state.categories.map((cat, idx) => `
+        <div class="cat-row">
+          <span class="cat-name">${escapeHtml(cat)}</span>
+          <div class="cat-actions">
+            <button type="button" class="icon-btn-sm" data-rename-cat="${idx}" aria-label="Renommer ${escapeHtml(cat)}" title="Renommer">✏️</button>
+            <button type="button" class="icon-btn-sm danger" data-del-cat="${idx}" aria-label="Supprimer ${escapeHtml(cat)}" title="Supprimer">🗑️</button>
+          </div>
+        </div>
+      `).join('');
+
+      el.mainContent.innerHTML = `
+        <section class="settings-section">
+          <h2 class="settings-title">Catégories & tags</h2>
+          <p class="settings-desc">Personnalise tes étiquettes pour filtrer facilement tes plats.</p>
+          <div class="cat-list">${catRows || '<p class="subtitle">Aucune catégorie pour le moment.</p>'}</div>
+          <div class="inline-add">
+            <input type="text" id="new-cat-input" class="input-field" placeholder="Nouvelle catégorie (ex. Batch cooking)..." />
+            <button type="button" class="btn-primary" id="add-cat-btn">Ajouter</button>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h2 class="settings-title">Sauvegarde JSON</h2>
+          <p class="settings-desc">Exporte tes recettes sur ton téléphone ou importe un fichier de sauvegarde.</p>
+          <div class="io-actions">
+            <button type="button" class="btn-primary" id="export-json-btn">
+              <span>⬇️ Exporter en JSON</span>
+            </button>
+            <label class="btn-secondary" style="cursor: pointer;">
+              <span>⬆️ Importer un JSON</span>
+              <input type="file" id="import-json-input" accept="application/json,.json" style="display: none;" />
+            </label>
+          </div>
+        </section>
+      `;
+
+      document.getElementById('add-cat-btn')?.addEventListener('click', addCategory);
+      document.getElementById('new-cat-input')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          addCategory();
+        }
+      });
+
+      el.mainContent.querySelectorAll('[data-rename-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.renameCat);
+          renameCategory(idx);
+        });
+      });
+
+      el.mainContent.querySelectorAll('[data-del-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.delCat);
+          deleteCategory(idx);
+        });
+      });
+
+      document.getElementById('export-json-btn')?.addEventListener('click', exportJson);
+      document.getElementById('import-json-input')?.addEventListener('change', importJson);
+    }
+
+    function addCategory() {
+      const input = document.getElementById('new-cat-input');
+      if (!input) return;
+      const val = input.value.trim();
+      if (!val) return;
+      if (state.categories.some(c => c.toLowerCase() === val.toLowerCase())) {
+        showToast('Cette catégorie existe déjà');
+        return;
+      }
+      state.categories.push(val);
+      saveCategories();
+      renderSettings();
+      showToast('Catégorie ajoutée');
+    }
+
+    function renameCategory(idx) {
+      const oldName = state.categories[idx];
+      if (!oldName) return;
+      const next = prompt('Nouveau nom de la catégorie :', oldName);
+      if (next === null) return;
+      const trimmed = next.trim();
+      if (!trimmed || trimmed === oldName) return;
+      if (state.categories.some((c, i) => i !== idx && c.toLowerCase() === trimmed.toLowerCase())) {
+        showToast('Ce nom existe déjà');
+        return;
+      }
+
+      state.categories[idx] = trimmed;
+      state.recipes.forEach(r => {
+        if (Array.isArray(r.categories)) {
+          r.categories = r.categories.map(c => (c === oldName ? trimmed : c));
+        }
+      });
+      if (state.selectedCategory === oldName) {
+        state.selectedCategory = trimmed;
+      }
+
+      saveCategories();
+      saveRecipes();
+      renderSettings();
+      showToast('Catégorie renommée');
+    }
+
+    function deleteCategory(idx) {
+      const name = state.categories[idx];
+      if (!name) return;
+      if (!confirm(`Supprimer la catégorie « ${name} » ?`)) return;
+
+      state.categories.splice(idx, 1);
+      state.recipes.forEach(r => {
+        if (Array.isArray(r.categories)) {
+          r.categories = r.categories.filter(c => c !== name);
+        }
+      });
+      if (state.selectedCategory === name) {
+        state.selectedCategory = 'ALL';
+      }
+
+      saveCategories();
+      saveRecipes();
+      renderSettings();
+      showToast('Catégorie supprimée');
+    }
+
+    function exportJson() {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        categories: state.categories,
+        recipes: state.recipes
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const dateStr = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `mes-recettes-${dateStr}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Export JSON téléchargé');
+    }
+
+    function importJson(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result));
+          const importedRecipes = Array.isArray(data) ? data : (Array.isArray(data.recipes) ? data.recipes : null);
+          if (!importedRecipes) {
+            showToast('Fichier JSON non reconnu');
+            return;
+          }
+
+          const importedCats = Array.isArray(data.categories) ? data.categories : [];
+          const mergeMode = confirm('OK = Fusionner avec les recettes existantes\nAnnuler = Remplacer tout par ce fichier');
+
+          if (mergeMode) {
+            const existingIds = new Set(state.recipes.map(r => r.id));
+            importedRecipes.forEach(r => {
+              if (!r || !r.title) return;
+              const copy = { ...r };
+              if (!copy.id || existingIds.has(copy.id)) {
+                copy.id = 'rec-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7);
+              }
+              existingIds.add(copy.id);
+              state.recipes.unshift(copy);
+            });
+            importedCats.forEach(c => {
+              if (c && !state.categories.includes(c)) state.categories.push(c);
+            });
+          } else {
+            state.recipes = importedRecipes.filter(r => r && r.title).map((r, i) => ({
+              id: r.id || ('rec-' + Date.now() + '-' + i),
+              title: String(r.title),
+              photo: String(r.photo || ''),
+              link: String(r.link || ''),
+              description: String(r.description || ''),
+              categories: Array.isArray(r.categories) ? r.categories.map(String) : [],
+              featured: Boolean(r.featured),
+              createdAt: r.createdAt || Date.now()
+            }));
+            if (importedCats.length > 0) {
+              state.categories = importedCats.map(String);
+            }
+          }
+
+          saveCategories();
+          saveRecipes();
+          switchTab(state.activeTab);
+          showToast('Import réussi');
+        } catch {
+          showToast('Erreur de lecture du JSON');
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = '';
+    }
+
+    function toggleFeatured(id) {
+      const recipe = state.recipes.find(r => r.id === id);
+      if (!recipe) return;
+      recipe.featured = !recipe.featured;
+      saveRecipes();
+
+      if (state.currentDetailId === id) {
+        updateDetailStarUi(recipe.featured);
+      }
+
+      if (state.activeTab === 'home') {
+        renderHome();
+      } else if (state.activeTab === 'recipes') {
+        renderRecipesList();
+      }
+
+      showToast(recipe.featured ? 'Ajouté à l\'Accueil ⭐' : 'Retiré de l\'Accueil');
+    }
+
+    function openDetail(id) {
+      const recipe = state.recipes.find(r => r.id === id);
+      if (!recipe) return;
+      state.currentDetailId = id;
+
+      updateDetailStarUi(recipe.featured);
+
+      const hasPhoto = Boolean(recipe.photo && recipe.photo.trim());
+      const hasLink = Boolean(recipe.link && recipe.link.trim());
+      const safeUrl = hasLink ? normalizeUrl(recipe.link) : '';
+      const tagsHtml = (recipe.categories || [])
+        .filter(c => state.categories.includes(c))
+        .map(c => `<span class="tag-pill">${escapeHtml(c)}</span>`)
+        .join('');
+
+      el.detailBody.innerHTML = `
+        ${hasPhoto ? `<img src="${escapeHtml(recipe.photo)}" alt="${escapeHtml(recipe.title)}" class="detail-hero" />` : ''}
+        ${tagsHtml ? `<div class="card-tags" style="margin-bottom: 10px;">${tagsHtml}</div>` : ''}
+        <h2 class="detail-title">${escapeHtml(recipe.title)}</h2>
+
+        ${hasLink ? `
+          <a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="ext-link-card">
+            <div style="min-width: 0;">
+              <div>Ouvrir la recette / vidéo</div>
+              <span class="ext-link-sub">${escapeHtml(getDomainLabel(safeUrl))}</span>
+            </div>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+          </a>
+        ` : ''}
+
+        <div class="desc-box">${recipe.description ? escapeHtml(recipe.description) : '<span style="color:var(--text-muted);">Aucune description renseignée.</span>'}</div>
+      `;
+
+      el.detailScreen.classList.add('open');
+      el.detailScreen.setAttribute('aria-hidden', 'false');
+      el.detailScreen.scrollTop = 0;
+    }
+
+    function updateDetailStarUi(isFeatured) {
+      el.detailStarIcon.textContent = isFeatured ? '★' : '☆';
+      el.detailStarLabel.textContent = isFeatured ? 'À faire' : 'Mettre à faire';
+      el.detailStarBtn.classList.toggle('active', Boolean(isFeatured));
+    }
+
+    function closeDetail() {
+      el.detailScreen.classList.remove('open');
+      el.detailScreen.setAttribute('aria-hidden', 'true');
+      state.currentDetailId = null;
+    }
+
+    function openForm(recipeToEdit = null) {
+      state.editingRecipeId = recipeToEdit ? recipeToEdit.id : null;
+      el.formTitle.textContent = recipeToEdit ? 'Modifier la recette' : 'Nouvelle recette';
+
+      el.inputTitle.value = recipeToEdit ? recipeToEdit.title : '';
+      el.inputLink.value = recipeToEdit ? recipeToEdit.link || '' : '';
+      el.inputDesc.value = recipeToEdit ? recipeToEdit.description || '' : '';
+      el.inputFeatured.checked = recipeToEdit ? Boolean(recipeToEdit.featured) : false;
+
+      const existingPhoto = recipeToEdit ? (recipeToEdit.photo || '') : '';
+      state.formPhotoData = existingPhoto;
+      if (existingPhoto.startsWith('data:image/')) {
+        el.inputPhotoUrl.value = '';
+        setPhotoPreview(existingPhoto);
+      } else if (existingPhoto) {
+        el.inputPhotoUrl.value = existingPhoto;
+        setPhotoPreview(existingPhoto);
+      } else {
+        el.inputPhotoUrl.value = '';
+        setPhotoPreview('');
+      }
+
+      const selectedCats = new Set(recipeToEdit ? (recipeToEdit.categories || []) : []);
+      el.formTags.innerHTML = state.categories.map(cat => {
+        const isSel = selectedCats.has(cat);
+        return `<button type="button" class="tag-toggle ${isSel ? 'selected' : ''}" data-tag="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`;
+      }).join('');
+
+      el.formTags.querySelectorAll('.tag-toggle').forEach(btn => {
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('selected');
+        });
+      });
+
+      el.formScreen.classList.add('open');
+      el.formScreen.setAttribute('aria-hidden', 'false');
+      el.formScreen.scrollTop = 0;
+      setTimeout(() => el.inputTitle.focus(), 120);
+    }
+
+    function closeForm() {
+      el.formScreen.classList.remove('open');
+      el.formScreen.setAttribute('aria-hidden', 'true');
+      state.editingRecipeId = null;
+      state.formPhotoData = '';
+    }
+
+    function setPhotoPreview(src) {
+      if (src) {
+        el.photoPreview.src = src;
+        el.photoPreviewWrap.classList.add('visible');
+      } else {
+        el.photoPreview.src = '';
+        el.photoPreviewWrap.classList.remove('visible');
+      }
+    }
+
+    function handlePhotoFile(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 900;
+          let { width, height } = img;
+          if (width > maxSide || height > maxSide) {
+            if (width > height) {
+              height = Math.round((height * maxSide) / width);
+              width = maxSide;
+            } else {
+              width = Math.round((width * maxSide) / height);
+              height = maxSide;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          const compressed = canvas.toDataURL('image/jpeg', 0.78);
+          state.formPhotoData = compressed;
+          el.inputPhotoUrl.value = '';
+          setPhotoPreview(compressed);
+        };
+        img.src = String(reader.result);
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function handleFormSubmit() {
+      const title = el.inputTitle.value.trim();
+      if (!title) {
+        showToast('Merci d\'indiquer un titre');
+        el.inputTitle.focus();
+        return;
+      }
+
+      const urlVal = el.inputPhotoUrl.value.trim();
+      const finalPhoto = urlVal ? normalizeUrl(urlVal) : state.formPhotoData;
+      const selectedCategories = Array.from(el.formTags.querySelectorAll('.tag-toggle.selected'))
+        .map(btn => btn.dataset.tag);
+
+      const payload = {
+        title,
+        photo: finalPhoto,
+        link: el.inputLink.value.trim() ? normalizeUrl(el.inputLink.value.trim()) : '',
+        description: el.inputDesc.value.trim(),
+        categories: selectedCategories,
+        featured: el.inputFeatured.checked
+      };
+
+      if (state.editingRecipeId) {
+        const idx = state.recipes.findIndex(r => r.id === state.editingRecipeId);
+        if (idx !== -1) {
+          state.recipes[idx] = { ...state.recipes[idx], ...payload };
+          if (!saveRecipes()) return;
+          const updatedId = state.recipes[idx].id;
+          closeForm();
+          switchTab(state.activeTab);
+          if (state.currentDetailId === updatedId) {
+            openDetail(updatedId);
+          }
+          showToast('Recette mise à jour');
+          return;
+        }
+      }
+
+      const newRecipe = {
+        id: 'rec-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+        ...payload,
+        createdAt: Date.now()
+      };
+
+      state.recipes.unshift(newRecipe);
+      if (!saveRecipes()) {
+        state.recipes.shift();
+        return;
+      }
+
+      closeForm();
+      switchTab(state.activeTab);
+      showToast('Recette ajoutée');
+    }
+
+    function deleteCurrentRecipe() {
+      const id = state.currentDetailId;
+      if (!id) return;
+      const recipe = state.recipes.find(r => r.id === id);
+      if (!recipe) return;
+      if (!confirm(`Supprimer « ${recipe.title} » ?`)) return;
+
+      state.recipes = state.recipes.filter(r => r.id !== id);
+      saveRecipes();
+      closeDetail();
+      switchTab(state.activeTab);
+      showToast('Recette supprimée');
+    }
+
+    el.navHome.addEventListener('click', () => switchTab('home'));
+    el.navRecipes.addEventListener('click', () => switchTab('recipes'));
+    el.navSettings.addEventListener('click', () => switchTab('settings'));
+
+    el.fabAdd.addEventListener('click', () => openForm());
+    el.formCancel.addEventListener('click', closeForm);
+    el.formSave.addEventListener('click', handleFormSubmit);
+
+    el.inputPhotoFile.addEventListener('change', handlePhotoFile);
+    el.inputPhotoUrl.addEventListener('input', () => {
+      const val = el.inputPhotoUrl.value.trim();
+      if (val) {
+        state.formPhotoData = normalizeUrl(val);
+        setPhotoPreview(state.formPhotoData);
+      } else if (!state.formPhotoData.startsWith('data:image/')) {
+        state.formPhotoData = '';
+        setPhotoPreview('');
+      }
+    });
+    el.removePhotoBtn.addEventListener('click', () => {
+      state.formPhotoData = '';
+      el.inputPhotoUrl.value = '';
+      setPhotoPreview('');
+    });
+
+    el.detailBack.addEventListener('click', closeDetail);
+    el.detailStarBtn.addEventListener('click', () => {
+      if (state.currentDetailId) toggleFeatured(state.currentDetailId);
+    });
+    el.detailEdit.addEventListener('click', () => {
+      const recipe = state.recipes.find(r => r.id === state.currentDetailId);
+      if (recipe) openForm(recipe);
+    });
+    el.detailDelete.addEventListener('click', deleteCurrentRecipe);
+
+    el.searchInput.addEventListener('input', () => {
+      state.searchQuery = el.searchInput.value;
+      el.searchClear.classList.toggle('visible', Boolean(state.searchQuery));
+      renderRecipesList();
+    });
+
+    el.searchClear.addEventListener('click', () => {
+      state.searchQuery = '';
+      el.searchInput.value = '';
+      el.searchClear.classList.remove('visible');
+      renderRecipesList();
+      el.searchInput.focus();
+    });
+
+    window.addEventListener('scroll', () => {
+      el.topbar.classList.toggle('scrolled', window.scrollY > 4);
+    }, { passive: true });
+
+    loadData();
+    switchTab('home');
+  </script>
+</body>
+</html>
