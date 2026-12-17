@@ -325,17 +325,6 @@
       color: var(--text);
     }
 
-    .card-excerpt {
-      margin: 0;
-      font-size: 13.5px;
-      color: var(--text-muted);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-      white-space: pre-line;
-    }
-
     .card-tags {
       display: flex;
       flex-wrap: wrap;
@@ -573,7 +562,7 @@
     }
 
     textarea.input-field {
-      min-height: 180px;
+      min-height: 120px;
       resize: vertical;
       line-height: 1.5;
     }
@@ -692,7 +681,16 @@
       font-size: 15px;
       line-height: 1.58;
       margin-top: 14px;
-      margin-bottom: 16px;
+    }
+
+    .desc-box-title {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 750;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      white-space: normal;
     }
 
     .detail-footer {
@@ -921,8 +919,18 @@
       </div>
 
       <div class="form-group">
-        <label class="form-label" for="input-desc">Description, notes & idées</label>
-        <textarea id="input-desc" class="input-field" placeholder="Écris librement ce que tu veux : idées d'accompagnement, lien mental, astuces, ingrédients en vrac..."></textarea>
+        <label class="form-label" for="input-ingredients">Ingrédient</label>
+        <textarea id="input-ingredients" class="input-field" placeholder="Liste tes ingrédients..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="input-preparation">Préparation</label>
+        <textarea id="input-preparation" class="input-field" placeholder="Décris les étapes de la recette..."></textarea>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="input-tips">Conseil et astuce</label>
+        <textarea id="input-tips" class="input-field" placeholder="Ajoute tes astuces, variantes, accompagnements..."></textarea>
       </div>
 
       <div class="form-group">
@@ -994,7 +1002,9 @@
         title: 'Poulet rôti aux herbes, citron confit & pommes de terre',
         photo: '',
         link: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ',
-        description: 'Idéal pour le dimanche midi en famille.\n\nNotes :\n- Sortir le poulet du frigo 45 min avant cuisson.\n- Glisser du beurre aux herbes sous la peau.\n- Ajouter les grenailles autour à mi-cuisson pour qu\'elles dorent dans le jus.\n- Servir avec une salade verte bien relevée.',
+        ingredients: '- 1 poulet fermier\n- Beurre aux herbes\n- Citron confit\n- Pommes de terre grenaille',
+        preparation: 'Glisser le beurre aux herbes sous la peau et enfourner. Ajouter les grenailles autour à mi-cuisson pour qu\'elles dorent dans le jus.',
+        tips: 'Sortir le poulet du frigo 45 min avant cuisson. Servir avec une salade verte bien relevée.',
         categories: ['Week-end famille', 'Recevoir'],
         featured: true,
         createdAt: Date.now() - 86400000 * 2
@@ -1004,7 +1014,9 @@
         title: 'Pâtes crémeuses aux champignons & ail rôti',
         photo: '',
         link: '',
-        description: 'Recette express de semaine quand on veut un plat réconfortant sans prise de tête. Penser à garder une louche d\'eau de cuisson.',
+        ingredients: '- Pâtes\n- Champignons\n- Ail\n- Crème fraîche',
+        preparation: 'Faire rôtir l\'ail et les champignons, ajouter la crème puis mélanger avec les pâtes.',
+        tips: 'Penser à garder une louche d\'eau de cuisson pour lier la sauce.',
         categories: ['Rapide', 'Végétarien'],
         featured: true,
         createdAt: Date.now() - 86400000
@@ -1014,7 +1026,9 @@
         title: 'Tiramisu classique au café',
         photo: '',
         link: '',
-        description: 'À préparer la veille pour que la crème prenne bien. Bien imbiber les biscuits sans les détremper.',
+        ingredients: '- Mascarpone\n- Biscuits cuillère\n- Café fort\n- Œufs\n- Sucre\n- Cacao amer',
+        preparation: 'Monter les blancs, mélanger les jaunes avec le sucre et le mascarpone, puis alterner biscuits imbibés et crème.',
+        tips: 'À préparer la veille pour que la crème prenne bien. Bien imbiber les biscuits sans les détremper.',
         categories: ['Recevoir', 'Dessert'],
         featured: false,
         createdAt: Date.now()
@@ -1066,7 +1080,9 @@
       removePhotoBtn: document.getElementById('remove-photo-btn'),
       inputLink: document.getElementById('input-link'),
       formTags: document.getElementById('form-tags'),
-      inputDesc: document.getElementById('input-desc'),
+      inputIngredients: document.getElementById('input-ingredients'),
+      inputPreparation: document.getElementById('input-preparation'),
+      inputTips: document.getElementById('input-tips'),
       inputFeatured: document.getElementById('input-featured'),
       toast: document.getElementById('toast')
     };
@@ -1242,7 +1258,6 @@
           </div>
           <div class="card-body" data-open-detail="${escapeHtml(recipe.id)}">
             <h2 class="card-title">${escapeHtml(recipe.title)}</h2>
-            ${recipe.description ? `<p class="card-excerpt">${escapeHtml(recipe.description)}</p>` : ''}
             ${tagsHtml ? `<div class="card-tags">${tagsHtml}</div>` : ''}
           </div>
         </article>
@@ -1292,9 +1307,11 @@
         if (!matchesCat) return false;
         if (!q) return true;
         const inTitle = (r.title || '').toLowerCase().includes(q);
-        const inDesc = (r.description || '').toLowerCase().includes(q);
+        const inIngredients = (r.ingredients || '').toLowerCase().includes(q);
+        const inPreparation = (r.preparation || r.description || '').toLowerCase().includes(q);
+        const inTips = (r.tips || '').toLowerCase().includes(q);
         const inTags = (r.categories || []).some(c => c.toLowerCase().includes(q));
-        return inTitle || inDesc || inTags;
+        return inTitle || inIngredients || inPreparation || inTips || inTags;
       });
 
       if (filtered.length === 0) {
@@ -1510,7 +1527,9 @@
               title: String(r.title),
               photo: String(r.photo || ''),
               link: String(r.link || ''),
-              description: String(r.description || ''),
+              ingredients: String(r.ingredients || ''),
+              preparation: String(r.preparation || r.description || ''),
+              tips: String(r.tips || ''),
               categories: Array.isArray(r.categories) ? r.categories.map(String) : [],
               featured: Boolean(r.featured),
               createdAt: r.createdAt || Date.now()
@@ -1566,6 +1585,10 @@
         .map(c => `<span class="tag-pill">${escapeHtml(c)}</span>`)
         .join('');
 
+      const ingredientsText = (recipe.ingredients || '').trim();
+      const preparationText = (recipe.preparation || recipe.description || '').trim();
+      const tipsText = (recipe.tips || '').trim();
+
       el.detailBody.innerHTML = `
         ${hasPhoto ? `<img src="${escapeHtml(recipe.photo)}" alt="${escapeHtml(recipe.title)}" class="detail-hero" />` : ''}
         ${tagsHtml ? `<div class="card-tags" style="margin-bottom: 10px;">${tagsHtml}</div>` : ''}
@@ -1581,7 +1604,9 @@
           </a>
         ` : ''}
 
-        <div class="desc-box">${recipe.description ? escapeHtml(recipe.description) : '<span style="color:var(--text-muted);">Aucune description renseignée.</span>'}</div>
+        <div class="desc-box"><div class="desc-box-title">Ingrédient</div>${ingredientsText ? escapeHtml(ingredientsText) : '<span style="color:var(--text-muted);">Non renseigné.</span>'}</div>
+        <div class="desc-box"><div class="desc-box-title">Préparation</div>${preparationText ? escapeHtml(preparationText) : '<span style="color:var(--text-muted);">Non renseignée.</span>'}</div>
+        <div class="desc-box" style="margin-bottom: 16px;"><div class="desc-box-title">Conseil et astuce</div>${tipsText ? escapeHtml(tipsText) : '<span style="color:var(--text-muted);">Non renseigné.</span>'}</div>
       `;
 
       el.detailScreen.classList.add('open');
@@ -1607,7 +1632,9 @@
 
       el.inputTitle.value = recipeToEdit ? recipeToEdit.title : '';
       el.inputLink.value = recipeToEdit ? recipeToEdit.link || '' : '';
-      el.inputDesc.value = recipeToEdit ? recipeToEdit.description || '' : '';
+      el.inputIngredients.value = recipeToEdit ? recipeToEdit.ingredients || '' : '';
+      el.inputPreparation.value = recipeToEdit ? (recipeToEdit.preparation || recipeToEdit.description || '') : '';
+      el.inputTips.value = recipeToEdit ? recipeToEdit.tips || '' : '';
       el.inputFeatured.checked = recipeToEdit ? Boolean(recipeToEdit.featured) : false;
 
       const existingPhoto = recipeToEdit ? (recipeToEdit.photo || '') : '';
@@ -1710,7 +1737,9 @@
         title,
         photo: finalPhoto,
         link: el.inputLink.value.trim() ? normalizeUrl(el.inputLink.value.trim()) : '',
-        description: el.inputDesc.value.trim(),
+        ingredients: el.inputIngredients.value.trim(),
+        preparation: el.inputPreparation.value.trim(),
+        tips: el.inputTips.value.trim(),
         categories: selectedCategories,
         featured: el.inputFeatured.checked
       };
