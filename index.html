@@ -1264,30 +1264,39 @@
     }
 
     function buildIdeaPrompt() {
-      const q = (state.ideaQuery || '').trim() || (state.ideaMode === 'dish' ? 'Cassoulet' : 'Crevettes apéro');
+      const q = (state.ideaQuery || '').trim() || (state.ideaMode === 'dish' ? 'Cassoulet' : 'Porc effiloché');
       const cats = state.categories.join(', ');
+      const depthRule = `Règles de qualité obligatoires :
+- Ne fais pas de résumé succinct : écris de vraies recettes complètes et détaillées.
+- Si l'idée repose sur une préparation de base non fournie (ex. porc effiloché), explique comment la réaliser de A à Z : morceau recommandé, marinade/assaisonnement, méthode, température et temps de cuisson précis.
+- Dans "ingredients", donne les quantités précises (y compris pour la base si elle est faite maison).
+- Dans "preparation", détaille les étapes numérotées complètes (cuisson, temps, températures).
+- Dans "tips", donne des conseils et astuces pratiques.`;
 
       if (state.ideaMode === 'dish') {
-        return `Donne-moi la recette complète pour ce plat précis : "${q}".
+        return `Donne-moi la recette complète et détaillée pour ce plat précis : "${q}".
+${depthRule}
 Réponds UNIQUEMENT avec un JSON valide (sans texte avant ni après, sans balises markdown) respectant exactement ce format :
 {
   "title": "Nom du plat",
-  "ingredients": "Liste des ingrédients (une ligne par ingrédient)",
-  "preparation": "Étapes de préparation claires",
-  "tips": "Conseils et astuces",
+  "ingredients": "Liste détaillée des ingrédients avec quantités",
+  "preparation": "Étapes numérotées complètes (cuisson, temps, températures)",
+  "tips": "Conseils et astuces pratiques",
   "categories": ["${state.categories[0] || 'Recevoir'}"]
 }
 Catégories disponibles si pertinentes : ${cats}.`;
       }
 
-      return `Propose-moi ${state.ideaCount} variantes ou déclinaisons originales autour de cette idée : "${q}" (ex. verrines, chaud, façon cajun, etc.).
+      return `Propose-moi ${state.ideaCount} variantes culinaires vraiment distinctes et créatives autour de : "${q}".
+Ne t'impose aucun format ou style prédéfini : varie librement les inspirations, cuissons et présentations.
+${depthRule}
 Réponds UNIQUEMENT avec un JSON valide (sans texte avant ni après, sans balises markdown) sous forme d'un tableau de fiches respectant exactement ce format :
 [
   {
     "title": "Titre de la variante",
-    "ingredients": "Liste des ingrédients",
-    "preparation": "Étapes de préparation claires",
-    "tips": "Conseils et astuces",
+    "ingredients": "Liste détaillée des ingrédients avec quantités",
+    "preparation": "Étapes numérotées complètes (cuisson, temps, températures)",
+    "tips": "Conseils et astuces pratiques",
     "categories": ["${state.categories[0] || 'Recevoir'}"]
   }
 ]
