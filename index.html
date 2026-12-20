@@ -386,6 +386,7 @@
       justify-content: center;
       gap: 8px;
       transition: background 0.15s, transform 0.1s;
+      text-decoration: none;
     }
 
     .btn-primary:hover {
@@ -407,6 +408,7 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      text-decoration: none;
     }
 
     .btn-danger {
@@ -456,7 +458,7 @@
       background: var(--surface);
       border-top: 1px solid var(--border);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
     }
 
     .nav-btn {
@@ -465,11 +467,12 @@
       align-items: center;
       justify-content: center;
       gap: 3px;
-      padding: 8px 4px;
+      padding: 8px 2px;
       color: var(--text-muted);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       transition: color 0.15s;
+      white-space: nowrap;
     }
 
     .nav-btn.active {
@@ -495,6 +498,43 @@
       margin: 0 0 14px;
       font-size: 13.5px;
       color: var(--text-muted);
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mode-btn {
+      padding: 10px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 13.5px;
+      font-weight: 650;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .prompt-box {
+      width: 100%;
+      min-height: 170px;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 13px;
+      line-height: 1.48;
+      resize: vertical;
+      margin-bottom: 10px;
     }
 
     .cat-list {
@@ -844,6 +884,10 @@
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
       <span>Mes recettes</span>
     </button>
+    <button type="button" class="nav-btn" id="nav-idea" data-tab="idea">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>
+      <span>Idée</span>
+    </button>
     <button type="button" class="nav-btn" id="nav-settings" data-tab="settings">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/></svg>
       <span>Paramètres</span>
@@ -1043,7 +1087,11 @@
       searchQuery: '',
       currentDetailId: null,
       editingRecipeId: null,
-      formPhotoData: ''
+      formPhotoData: '',
+      ideaMode: 'dish',
+      ideaQuery: '',
+      ideaCount: 3,
+      ideaReply: ''
     };
 
     const el = {
@@ -1058,6 +1106,7 @@
       fabAdd: document.getElementById('fab-add'),
       navHome: document.getElementById('nav-home'),
       navRecipes: document.getElementById('nav-recipes'),
+      navIdea: document.getElementById('nav-idea'),
       navSettings: document.getElementById('nav-settings'),
       detailScreen: document.getElementById('detail-screen'),
       detailBack: document.getElementById('detail-back'),
@@ -1175,9 +1224,10 @@
 
       el.navHome.classList.toggle('active', tab === 'home');
       el.navRecipes.classList.toggle('active', tab === 'recipes');
+      el.navIdea.classList.toggle('active', tab === 'idea');
       el.navSettings.classList.toggle('active', tab === 'settings');
 
-      el.fabAdd.style.display = tab === 'settings' ? 'none' : 'flex';
+      el.fabAdd.style.display = (tab === 'settings' || tab === 'idea') ? 'none' : 'flex';
 
       if (tab === 'home') {
         el.screenTitle.textContent = 'Accueil';
@@ -1196,6 +1246,12 @@
         el.chipsBar.style.display = 'flex';
         renderChips();
         renderRecipesList();
+      } else if (tab === 'idea') {
+        el.screenTitle.textContent = 'Idée';
+        el.screenSubtitle.textContent = 'Prompt prêt pour Gemini & import rapide';
+        el.searchBox.style.display = 'none';
+        el.chipsBar.style.display = 'none';
+        renderIdea();
       } else {
         el.screenTitle.textContent = 'Paramètres';
         el.screenSubtitle.textContent = 'Catégories & sauvegarde JSON';
@@ -1205,6 +1261,192 @@
       }
 
       window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function buildIdeaPrompt() {
+      const q = (state.ideaQuery || '').trim() || (state.ideaMode === 'dish' ? 'Cassoulet' : 'Crevettes apéro');
+      const cats = state.categories.join(', ');
+
+      if (state.ideaMode === 'dish') {
+        return `Donne-moi la recette complète pour ce plat précis : "${q}".
+Réponds UNIQUEMENT avec un JSON valide (sans texte avant ni après, sans balises markdown) respectant exactement ce format :
+{
+  "title": "Nom du plat",
+  "ingredients": "Liste des ingrédients (une ligne par ingrédient)",
+  "preparation": "Étapes de préparation claires",
+  "tips": "Conseils et astuces",
+  "categories": ["${state.categories[0] || 'Recevoir'}"]
+}
+Catégories disponibles si pertinentes : ${cats}.`;
+      }
+
+      return `Propose-moi ${state.ideaCount} variantes ou déclinaisons originales autour de cette idée : "${q}" (ex. verrines, chaud, façon cajun, etc.).
+Réponds UNIQUEMENT avec un JSON valide (sans texte avant ni après, sans balises markdown) sous forme d'un tableau de fiches respectant exactement ce format :
+[
+  {
+    "title": "Titre de la variante",
+    "ingredients": "Liste des ingrédients",
+    "preparation": "Étapes de préparation claires",
+    "tips": "Conseils et astuces",
+    "categories": ["${state.categories[0] || 'Recevoir'}"]
+  }
+]
+Catégories disponibles si pertinentes : ${cats}.`;
+    }
+
+    function renderIdea() {
+      const promptText = buildIdeaPrompt();
+
+      el.mainContent.innerHTML = `
+        <section class="settings-section">
+          <h2 class="settings-title">1. Choisir un mode</h2>
+          <p class="settings-desc">Zéro API, zéro quota : génère un prompt, copie-le, puis ouvre Gemini.</p>
+          <div class="mode-switch">
+            <button type="button" class="mode-btn ${state.ideaMode === 'dish' ? 'active' : ''}" id="mode-dish">Plat précis</button>
+            <button type="button" class="mode-btn ${state.ideaMode === 'variants' ? 'active' : ''}" id="mode-variants">Variantes d'une idée</button>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 10px;">
+            <label class="form-label" for="idea-query-input">${state.ideaMode === 'dish' ? 'Nom du plat' : 'Idée ou concept à décliner'}</label>
+            <input type="text" id="idea-query-input" class="input-field" value="${escapeHtml(state.ideaQuery)}" placeholder="${state.ideaMode === 'dish' ? 'Ex. Cassoulet, Lasagnes...' : 'Ex. Crevettes apéro, Porc effiloché...'}" />
+          </div>
+
+          ${state.ideaMode === 'variants' ? `
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="idea-count-select">Nombre de variantes</label>
+              <select id="idea-count-select" class="input-field">
+                <option value="3" ${state.ideaCount === 3 ? 'selected' : ''}>3 variantes</option>
+                <option value="4" ${state.ideaCount === 4 ? 'selected' : ''}>4 variantes</option>
+                <option value="5" ${state.ideaCount === 5 ? 'selected' : ''}>5 variantes</option>
+              </select>
+            </div>
+          ` : ''}
+        </section>
+
+        <section class="settings-section">
+          <h2 class="settings-title">2. Prompt prêt à copier</h2>
+          <p class="settings-desc">Formaté pour correspondre directement à tes 3 blocs (Ingrédient, Préparation, Conseil et astuce).</p>
+          <textarea class="prompt-box" id="idea-prompt-output" readonly>${escapeHtml(promptText)}</textarea>
+          <div class="io-actions">
+            <button type="button" class="btn-primary" id="copy-prompt-btn" style="flex: 1;">📋 Copier le prompt</button>
+            <a href="https://gemini.google.com/app" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="flex: 1;">✨ Ouvrir Gemini</a>
+          </div>
+        </section>
+
+        <section class="settings-section">
+          <h2 class="settings-title">3. Import rapide de la réponse</h2>
+          <p class="settings-desc">Colle ici la réponse JSON (ou un texte avec Titre / Ingrédients / Préparation / Astuces) de Gemini.</p>
+          <textarea id="idea-reply-input" class="input-field" style="margin-bottom: 10px;" placeholder="Colle la réponse de Gemini ici...">${escapeHtml(state.ideaReply)}</textarea>
+          <button type="button" class="btn-primary" id="import-idea-btn" style="width: 100%;">➕ Ajouter dans Mes recettes</button>
+        </section>
+      `;
+
+      document.getElementById('mode-dish')?.addEventListener('click', () => {
+        state.ideaMode = 'dish';
+        renderIdea();
+      });
+      document.getElementById('mode-variants')?.addEventListener('click', () => {
+        state.ideaMode = 'variants';
+        renderIdea();
+      });
+
+      const queryInput = document.getElementById('idea-query-input');
+      const promptOutput = document.getElementById('idea-prompt-output');
+      queryInput?.addEventListener('input', () => {
+        state.ideaQuery = queryInput.value;
+        if (promptOutput) promptOutput.value = buildIdeaPrompt();
+      });
+
+      document.getElementById('idea-count-select')?.addEventListener('change', (e) => {
+        state.ideaCount = Number(e.target.value) || 3;
+        if (promptOutput) promptOutput.value = buildIdeaPrompt();
+      });
+
+      const replyInput = document.getElementById('idea-reply-input');
+      replyInput?.addEventListener('input', () => {
+        state.ideaReply = replyInput.value;
+      });
+
+      document.getElementById('copy-prompt-btn')?.addEventListener('click', async () => {
+        const txt = promptOutput ? promptOutput.value : buildIdeaPrompt();
+        try {
+          await navigator.clipboard.writeText(txt);
+          showToast('Prompt copié');
+        } catch {
+          if (promptOutput) {
+            promptOutput.select();
+            document.execCommand('copy');
+            showToast('Prompt copié');
+          }
+        }
+      });
+
+      document.getElementById('import-idea-btn')?.addEventListener('click', importIdeaReply);
+    }
+
+    function parseIdeaReply(rawText) {
+      const cleaned = String(rawText || '')
+        .replace(/^```(?:json)?\s*/i, '')
+        .replace(/\s*```$/i, '')
+        .trim();
+
+      if (!cleaned) return [];
+
+      try {
+        const parsed = JSON.parse(cleaned);
+        const arr = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.recipes) ? parsed.recipes : [parsed]);
+        return arr
+          .filter(item => item && (item.title || item.titre))
+          .map(item => ({
+            title: String(item.title || item.titre).trim(),
+            ingredients: String(item.ingredients || item.ingredient || '').trim(),
+            preparation: String(item.preparation || item.etapes || '').trim(),
+            tips: String(item.tips || item.conseil || item.astuces || '').trim(),
+            categories: Array.isArray(item.categories)
+              ? item.categories.filter(c => state.categories.includes(c))
+              : []
+          }));
+      } catch {
+        const lines = cleaned.split('\n');
+        const firstLine = (lines[0] || '').replace(/^#+\s*/, '').trim();
+        if (!firstLine) return [];
+        return [{
+          title: firstLine,
+          ingredients: '',
+          preparation: cleaned,
+          tips: '',
+          categories: []
+        }];
+      }
+    }
+
+    function importIdeaReply() {
+      const raw = (state.ideaReply || '').trim();
+      const items = parseIdeaReply(raw);
+      if (items.length === 0) {
+        showToast('Réponse non reconnue');
+        return;
+      }
+
+      const added = items.map((item, idx) => ({
+        id: 'rec-' + Date.now() + '-' + idx + '-' + Math.random().toString(36).slice(2, 5),
+        title: item.title,
+        photo: '',
+        link: '',
+        ingredients: item.ingredients,
+        preparation: item.preparation,
+        tips: item.tips,
+        categories: item.categories,
+        featured: false,
+        createdAt: Date.now() + idx
+      }));
+
+      state.recipes = [...added.reverse(), ...state.recipes];
+      if (!saveRecipes()) return;
+
+      state.ideaReply = '';
+      showToast(`${added.length} recette${added.length > 1 ? 's' : ''} ajoutée${added.length > 1 ? 's' : ''}`);
+      switchTab('recipes');
     }
 
     function renderChips() {
@@ -1793,6 +2035,7 @@
 
     el.navHome.addEventListener('click', () => switchTab('home'));
     el.navRecipes.addEventListener('click', () => switchTab('recipes'));
+    el.navIdea.addEventListener('click', () => switchTab('idea'));
     el.navSettings.addEventListener('click', () => switchTab('settings'));
 
     el.fabAdd.addEventListener('click', () => openForm());
